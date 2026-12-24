@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const title = useTemplateRef('title')
+const ready = ref(false)
 const taps = ref(0)
 let redirect: ReturnType<typeof setTimeout>
 function growThree() {
@@ -13,6 +14,9 @@ onBeforeUnmount(() => clearTimeout(redirect))
 onMounted(() => {
   const word = title.value!
   const letters = Array.from(word.querySelectorAll('span'))
+  // Start the entrance once, with the final glyph metrics.
+  const startEntrance = () => { ready.value = true }
+  document.fonts.load('850 1em SUITE', 'square3ang').then(startEntrance, startEntrance)
   // SUITE 글자마다 폭이 달라 실제 위치를 기준으로 축소 후의 간격을 맞춘다.
   const observer = new ResizeObserver(() => {
     const start = letters[0].offsetLeft
@@ -22,14 +26,14 @@ onMounted(() => {
       letter.style.setProperty('--x', `${offsets[i]}px`)
     })
   })
-  observer.observe(word)
+  letters.forEach(letter => observer.observe(letter))
   onBeforeUnmount(() => observer.disconnect())
 })
 </script>
 
 <template>
   <div>
-  <div class="intro">
+  <div class="intro" :class="{ ready }">
     <h1 ref="title" lang="en" aria-label="square3ang" :style="{ '--taps': taps }">
       <span v-for="(letter,i) in 'square3ang'" :key="i" :style="{ '--i': i }">
         <button v-if="letter === '3'" type="button" lang="ko" :aria-label="`3, 세 번 누르면 samcha로 이동 (${taps}/3)`" @click="growThree">3</button>
@@ -101,13 +105,17 @@ onMounted(() => {
     ) scale(var(--ratio));
   }
 }
+@media (scripting: enabled) {
+  .intro:not(.ready) { animation: wait-for-font 2s step-end; }
+}
+@keyframes wait-for-font { from { visibility: hidden; } to { visibility: visible; } }
 @media (prefers-reduced-motion: no-preference) {
-  .intro h1 :is(b, button) {
+  .intro.ready h1 :is(b, button) {
     animation: rise 600ms cubic-bezier(.2,.8,.2,1) calc(var(--i) * 40ms) backwards;
     transition: color 180ms, translate 180ms, transform 180ms, scale 190ms;
   }
   .intro h1 span:hover :is(b, button) { color: var(--accent); transform: translateY(-.055em); }
-  .summary { animation: rise 500ms ease-out 340ms backwards; }
+  .intro.ready .summary { animation: rise 500ms ease-out 340ms backwards; }
   .summary a:hover svg { transform: translateY(8%); }
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%) and (scale: calc(1px / 1px))) {
     .intro::before { content: ''; display: block; height: calc(var(--space) + 16.9cqi); }
