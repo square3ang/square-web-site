@@ -33,6 +33,7 @@ const projects = [
   </main>
   <footer>
     <span>© square3ang</span>
+    <a class="mobile-github" href="https://github.com/square3ang">GitHub ↗</a>
     <a href="#top">맨 위로 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V2m-8 8 8-8 8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
   </footer>
 </template>
@@ -77,6 +78,7 @@ p { color: var(--muted); margin-top: .5rem; text-wrap: balance; }
 li svg { grid-area: arrow; width: clamp(2rem, 4cqi, 4rem); height: auto; }
 footer, .heading a { font-size: .94rem; }
 footer { padding-block: 1.5rem; }
+@media (width > 28rem) { .mobile-github { display: none; } }
 a:is(:hover,:focus-visible) { color: var(--accent); }
 @container (width < 54rem) {
   li a, li:nth-child(even) a {
