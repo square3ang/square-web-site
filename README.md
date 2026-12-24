@@ -15,5 +15,5 @@ npm run dev
 
 ## 배포
 
-- Cloudflare Pages: `master` 브랜치에서 `npm run generate`로 만든 `.output/public`을 배포합니다.
+- Cloudflare Pages: `master` 브랜치에서 `npm run generate`로 만든 `dist`를 배포합니다.
 - Node.js 서버: `npm run build` 후 `node .output/server/index.mjs`로 실행합니다.
