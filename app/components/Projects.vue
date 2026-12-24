@@ -114,7 +114,7 @@ a:is(:hover,:focus-visible) { color: var(--accent); }
       animation: rise 1ms ease-out backwards, scatter 1ms ease-in forwards;
       animation-timeline: --row;
       animation-range: entry var(--delay) entry calc(60% + var(--delay)),
-        exit calc(24% + var(--delay)) exit calc(58% + var(--delay));
+        exit calc(14% + var(--delay)) exit calc(48% + var(--delay));
     }
     li:not(:focus-within) .details {
       animation: describe 1ms ease-out backwards, leave 1ms ease-in forwards;
