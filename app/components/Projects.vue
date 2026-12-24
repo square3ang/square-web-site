@@ -104,24 +104,25 @@ a:is(:hover,:focus-visible) { color: var(--accent); }
       height: 3px;
       background: var(--accent);
       transform-origin: left;
-      animation: progress linear both;
+      /* Keep a nonzero duration: minifiers drop auto and Firefox defaults to 0s. */
+      animation: progress 1ms linear both;
       animation-timeline: --projects;
       animation-range: contain;
     }
     li { view-timeline: --row block calc(var(--bar) + 6rem) 0; }
     li:not(:focus-within) h3 span {
-      animation: rise ease-out backwards, scatter ease-in forwards;
+      animation: rise 1ms ease-out backwards, scatter 1ms ease-in forwards;
       animation-timeline: --row;
       animation-range: entry var(--delay) entry calc(60% + var(--delay)),
-        exit var(--delay) exit calc(40% + var(--delay));
+        exit calc(24% + var(--delay)) exit calc(58% + var(--delay));
     }
     li:not(:focus-within) .details {
-      animation: describe ease-out backwards, leave ease-in forwards;
+      animation: describe 1ms ease-out backwards, leave 1ms ease-in forwards;
       animation-timeline: --row;
-      animation-range: entry 42% entry 100%, exit 0% exit 50%;
+      animation-range: entry 30% entry 88%, exit 30% exit 72%;
     }
     li:not(:focus-within) svg {
-      animation: turn linear backwards, turn linear reverse forwards;
+      animation: turn 1ms linear backwards, turn 1ms linear reverse forwards;
       animation-timeline: --row;
       animation-range: entry 10% entry 100%, exit 0% exit 55%;
     }

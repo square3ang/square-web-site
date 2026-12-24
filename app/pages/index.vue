@@ -125,7 +125,7 @@ onMounted(() => {
       pointer-events: auto;
       transform-origin: left top;
       transform: translateY(calc(var(--bar) + var(--space)));
-      animation: dock linear both;
+      animation: dock 1ms linear both;
       animation-timeline: scroll(root);
       animation-range: calc(var(--i) * .024 * var(--distance)) calc((.784 + var(--i) * .024) * var(--distance));
     }
