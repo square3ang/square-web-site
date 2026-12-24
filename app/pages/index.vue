@@ -76,8 +76,9 @@ onMounted(() => {
 .summary p { font-size: clamp(1.125rem, .65rem + 1.65cqi, 2.125rem); font-weight: 650; line-height: 1.4; letter-spacing: -.04em; }
 .summary a { border-radius: 50%; border: 1px solid currentColor; width: clamp(3.25rem, 7cqi, 6rem); aspect-ratio: 1; justify-content: center; }
 .summary svg { width: 52%; }
-.intro h1 b { display: block; font-weight: inherit; translate: calc(var(--taps) * -.05em) 0; }
-.intro h1 span:nth-child(n+8) b { translate: calc(var(--taps) * .05em) 0; }
+.intro h1 b { display: block; font-weight: inherit; --shift: calc(var(--taps) * -.05em); }
+.intro h1 span:nth-child(n+8) b { --shift: calc(var(--taps) * .05em); }
+.intro h1 :is(b, button) { translate: var(--shift, 0px) var(--lift, 0px); }
 .intro h1 button {
   display: block;
   width: auto;
@@ -98,6 +99,7 @@ onMounted(() => {
   .intro { --dock-size: .8125rem; --dock-x: 37px; }
 }
 @keyframes dock {
+  from { transform: translate(0, calc(var(--bar) + var(--space))) scale(1); }
   to {
     transform: translate(
       calc(var(--dock-x) - var(--start, 0px) - var(--x, 0px) * (1 - var(--ratio))),
@@ -105,17 +107,21 @@ onMounted(() => {
     ) scale(var(--ratio));
   }
 }
+@keyframes letter-in {
+  from { opacity: 0; transform: translateY(.32em); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @media (scripting: enabled) {
-  .intro:not(.ready) { animation: wait-for-font 2s step-end; }
+  .intro:not(.ready) { animation: wait-for-font 4s step-end; }
 }
 @keyframes wait-for-font { from { visibility: hidden; } to { visibility: visible; } }
 @media (prefers-reduced-motion: no-preference) {
   .intro.ready h1 :is(b, button) {
-    animation: rise 600ms cubic-bezier(.2,.8,.2,1) calc(var(--i) * 40ms) backwards;
-    transition: color 180ms, translate 180ms, transform 180ms, scale 190ms;
+    animation: letter-in 600ms cubic-bezier(.32,0,.2,1) calc(100ms + var(--i) * 40ms) both;
+    transition: color 180ms, translate 180ms, scale 190ms;
   }
-  .intro h1 span:hover :is(b, button) { color: var(--accent); transform: translateY(-.055em); }
-  .intro.ready .summary { animation: rise 500ms ease-out 340ms backwards; }
+  .intro h1 span:hover :is(b, button) { color: var(--accent); --lift: -.055em; }
+  .intro.ready .summary { animation: rise 500ms ease-out 440ms backwards; }
   .summary a:hover svg { transform: translateY(8%); }
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%) and (scale: calc(1px / 1px))) {
     .intro::before { content: ''; display: block; height: calc(var(--space) + 16.9cqi); }
@@ -135,7 +141,7 @@ onMounted(() => {
       transform: translateY(calc(var(--bar) + var(--space)));
       animation: dock 1ms linear both;
       animation-timeline: scroll(root);
-      animation-range: calc(var(--i) * .024 * var(--distance)) calc((.784 + var(--i) * .024) * var(--distance));
+      animation-range: calc(1px + var(--i) * .024 * var(--distance)) calc((.784 + var(--i) * .024) * var(--distance));
     }
   }
 }
