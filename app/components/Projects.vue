@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const projects = [
-  { name: 'actuon', url: 'https://actuon.app/', language: 'Zig', description: 'BMS 채보를 연주하는 리듬 게임 플레이어' },
+  { name: 'actuon', url: 'https://actuon.app/', language: 'Blood', description: 'BMS 채보를 연주하는 리듬 게임 플레이어' },
   { name: 'SideALSA', url: 'https://github.com/square3ang/SideALSA', language: 'Rust', description: '작업용 오디오와 시스템 소리를 함께 듣는 리눅스 도구' },
   { name: 'Potato', url: 'https://github.com/modlist-org/Potato', language: 'C#', description: '얼불춤의 레벨 로딩 시간과 끊김을 줄이는 모드' },
 ]
